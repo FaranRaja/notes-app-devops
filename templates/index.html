@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Notes Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; }
+    input, textarea { width: 100%; margin-bottom: 8px; padding: 6px; }
+    li { margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h1 id="page-title">Notes Manager</h1>
+  <form action="/add" method="post">
+    <input type="text" id="title" name="title" placeholder="Title" required>
+    <textarea id="content" name="content" placeholder="Content"></textarea>
+    <button type="submit" id="add-btn">Add Note</button>
+  </form>
+  <h2>Saved Notes</h2>
+  <ul id="notes-list">
+    {% for n in notes %}
+    <li class="note-item">
+      <strong class="note-title">{{ n.title }}</strong> - {{ n.content }}
+      <form action="/delete/{{ n.id }}" method="post" style="display:inline">
+        <button type="submit" class="delete-btn">Delete</button>
+      </form>
+    </li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
